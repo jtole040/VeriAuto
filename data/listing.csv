@@ -1,0 +1,101 @@
+listing_id,seller_id,vin,asking_price,mileage,description,date_posted,status
+1,1,DEMV0000000000001,6283,148237,"Selling my black 2005 Toyota Corolla. 1.8L I4 with 148,237 miles. Clean title. History report available.",2026-10-31,active
+2,2,DEMV0000000000002,11866,114474,"2010 Toyota Corolla in white, 114,474 miles. 1.8L I4. Clean title. History report available.",2026-10-31,active
+3,3,DEMV0000000000003,17449,80711,"2015 Toyota Corolla with 80,711 miles and a 1.8L I4. Silver exterior. Clean title. History report available.",2026-10-31,active
+4,4,DEMV0000000000004,23032,46948,"Gray 2020 Toyota Corolla, 1.8L I4, 46,948 miles. Clean title. History report available.",2026-10-31,active
+5,5,DEMV0000000000005,6250,146185,"2006 Toyota Camry, 146,185 miles. Blue with a 2.4L I4. Rebuilt title. History report available.",2026-10-31,active
+6,6,DEMV0000000000006,14248,112422,"Selling my red 2011 Toyota Camry. 2.5L I4 with 112,422 miles. Clean title. History report available.",2026-10-31,active
+7,7,DEMV0000000000007,19831,78659,"2016 Toyota Camry in green, 78,659 miles. 2.5L I4. Clean title. History report available.",2026-10-31,active
+8,8,DEMV0000000000008,25414,44896,"2021 Toyota Camry with 44,896 miles and a 2.5L I4. Beige exterior. Clean title. History report available.",2026-10-31,active
+9,9,DEMV0000000000009,11047,144133,"Brown 2007 Toyota Prius, 1.5L I4 Hybrid, 144,133 miles. Clean title. History report available.",2026-10-31,active
+10,10,DEMV0000000000010,11950,110370,"2012 Toyota Prius, 110,370 miles. Gold with a 1.8L I4 Hybrid. Rebuilt title. Frame damage disclosed. History report available.",2026-10-31,active
+11,11,DEMV0000000000011,22213,76607,"Selling my black 2017 Toyota Prius. 1.8L I4 Hybrid with 76,607 miles. Clean title. History report available.",2026-10-31,active
+12,12,DEMV0000000000012,27796,42844,"2022 Toyota Prius in white, 42,844 miles. 1.8L I4 Hybrid. Clean title. History report available.",2026-10-31,active
+13,13,DEMV0000000000013,13429,142081,"2008 Toyota RAV4 with 142,081 miles and a 2.4L I4. Silver exterior. Clean title. History report available.",2026-10-31,active
+14,14,DEMV0000000000014,17962,115318,"Gray 2012 Toyota RAV4, 2.5L I4, 115,318 miles. Clean title. History report available.",2026-10-31,active
+15,15,DEMV0000000000015,16200,88555,"2016 Toyota RAV4, 88,555 miles. Blue with a 2.5L I4. Rebuilt title. History report available.",2026-10-31,active
+16,16,DEMV0000000000016,27028,61792,"Selling my red 2020 Toyota RAV4. 2.5L I4 with 61,792 miles. Clean title. History report available.",2026-10-31,active
+17,17,DEMV0000000000017,11611,168029,"2005 Honda Civic in green, 168,029 miles. 1.7L I4. Clean title. History report available.",2026-10-31,active
+18,18,DEMV0000000000018,17194,134266,"2010 Honda Civic with 134,266 miles and a 1.8L I4. Beige exterior. Clean title. History report available.",2026-10-31,active
+19,19,DEMV0000000000019,16777,100503,"Brown 2015 Honda Civic, 1.8L I4, 100,503 miles. Clean title. History report available.",2026-10-31,active
+20,20,DEMV0000000000020,16100,66740,"2020 Honda Civic, 66,740 miles. Gold with a 2.0L I4. Salvage title. Frame damage disclosed. History report available.",2026-10-31,active
+21,1,DEMV0000000000021,7993,165977,"Selling my black 2006 Honda Accord. 2.4L I4 with 165,977 miles. Clean title. History report available.",2026-10-31,active
+22,2,DEMV0000000000022,13576,132214,"2011 Honda Accord in white, 132,214 miles. 2.4L I4. Clean title. History report available.",2026-10-31,active
+23,3,DEMV0000000000023,19159,98451,"2016 Honda Accord with 98,451 miles and a 2.4L I4. Silver exterior. Clean title. History report available.",2026-10-31,active
+24,4,DEMV0000000000024,24742,64688,"Gray 2021 Honda Accord, 1.5L I4 Turbo, 64,688 miles. Clean title. History report available.",2026-10-31,active
+25,5,DEMV0000000000025,7450,163925,"2007 Honda CR-V, 163,925 miles. Blue with a 2.4L I4. Rebuilt title. History report available.",2026-10-31,active
+26,6,DEMV0000000000026,15958,130162,"Selling my red 2012 Honda CR-V. 2.4L I4 with 130,162 miles. Clean title. History report available.",2026-10-31,active
+27,7,DEMV0000000000027,21541,96399,"2017 Honda CR-V in green, 96,399 miles. 2.4L I4. Clean title. History report available.",2026-10-31,active
+28,8,DEMV0000000000028,27124,62636,"2022 Honda CR-V with 62,636 miles and a 1.5L I4 Turbo. Beige exterior. Clean title. History report available.",2026-10-31,active
+29,9,DEMV0000000000029,11707,168873,"Brown 2007 Honda Fit, 1.5L I4, 168,873 miles. Clean title. History report available.",2026-10-31,active
+30,10,DEMV0000000000030,10950,149110,"2010 Honda Fit, 149,110 miles. Gold with a 1.5L I4. Rebuilt title. Frame damage disclosed. History report available.",2026-10-31,active
+31,11,DEMV0000000000031,20773,115347,"Selling my black 2015 Honda Fit. 1.5L I4 with 115,347 miles. Clean title. History report available.",2026-10-31,active
+32,12,DEMV0000000000032,26356,81584,"2020 Honda Fit in white, 81,584 miles. 1.5L I4. Clean title. History report available.",2026-10-31,active
+33,13,DEMV0000000000033,14089,166821,"2008 Mazda Mazda3 with 166,821 miles and a 2.0L I4. Silver exterior. Clean title. History report available.",2026-10-31,active
+34,14,DEMV0000000000034,18622,98058,"Gray 2012 Mazda Mazda3, 2.0L I4, 98,058 miles. Clean title. History report available.",2026-10-31,active
+35,15,DEMV0000000000035,16650,71295,"2016 Mazda Mazda3, 71,295 miles. Blue with a 2.0L I4. Rebuilt title. History report available.",2026-10-31,active
+36,16,DEMV0000000000036,27688,44532,"Selling my red 2020 Mazda Mazda3. 2.0L I4 with 44,532 miles. Clean title. History report available.",2026-10-31,active
+37,17,DEMV0000000000037,10471,122769,"2009 Mazda Mazda6 in green, 122,769 miles. 2.5L I4. Clean title. History report available.",2026-10-31,active
+38,18,DEMV0000000000038,15004,96006,"2013 Mazda Mazda6 with 96,006 miles and a 2.5L I4. Beige exterior. Clean title. History report available.",2026-10-31,active
+39,19,DEMV0000000000039,19537,69243,"Brown 2017 Mazda Mazda6, 2.5L I4, 69,243 miles. Clean title. History report available.",2026-10-31,active
+40,20,DEMV0000000000040,17350,42480,"2021 Mazda Mazda6, 42,480 miles. Gold with a 2.5L I4. Salvage title. Frame damage disclosed. History report available.",2026-10-31,active
+41,1,DEMV0000000000041,16003,99717,"Selling my black 2013 Mazda CX-5. 2.0L I4 with 99,717 miles. Clean title. Report and service records available.",2026-10-31,active
+42,2,DEMV0000000000042,18436,86954,"2015 Mazda CX-5 in white, 86,954 miles. 2.5L I4. Clean title. Report and service records available.",2026-10-31,active
+43,3,DEMV0000000000043,21919,67191,"2018 Mazda CX-5 with 67,191 miles and a 2.5L I4. Silver exterior. Clean title. Report and service records available.",2026-10-31,active
+44,4,DEMV0000000000044,25402,47428,"Gray 2021 Mazda CX-5, 2.5L I4, 47,428 miles. Clean title. Report and service records available.",2026-10-31,active
+45,5,DEMV0000000000045,8700,139665,"2008 Subaru Impreza, 139,665 miles. Blue with a 2.5L H4. Rebuilt title. Report and service records available.",2026-10-31,active
+46,6,DEMV0000000000046,16618,112902,"Selling my red 2012 Subaru Impreza. 2.0L H4 with 112,902 miles. Clean title. Report and service records available.",2026-10-31,active
+47,7,DEMV0000000000047,21151,86139,"2016 Subaru Impreza in green, 86,139 miles. 2.0L H4. Clean title. Report and service records available.",2026-10-31,active
+48,8,DEMV0000000000048,25684,59376,"2020 Subaru Impreza with 59,376 miles and a 2.0L H4. Beige exterior. Clean title. Report and service records available.",2026-10-31,active
+49,9,DEMV0000000000049,14467,137613,"Brown 2009 Subaru Legacy, 2.5L H4, 137,613 miles. Clean title. Report and service records available.",2026-10-31,active
+50,10,DEMV0000000000050,13700,110850,"2013 Subaru Legacy, 110,850 miles. Gold with a 2.5L H4. Rebuilt title. Frame damage disclosed. Report and service records available.",2026-10-31,active
+51,11,DEMV0000000000051,23533,84087,"Selling my black 2017 Subaru Legacy. 2.5L H4 with 84,087 miles. Clean title. Report and service records available.",2026-10-31,active
+52,12,DEMV0000000000052,28066,57324,"2021 Subaru Legacy in white, 57,324 miles. 2.5L H4. Clean title. Report and service records available.",2026-10-31,active
+53,13,DEMV0000000000053,16849,135561,"2010 Subaru Forester with 135,561 miles and a 2.5L H4. Silver exterior. Clean title. Report and service records available.",2026-10-31,active
+54,14,DEMV0000000000054,21382,108798,"Gray 2014 Subaru Forester, 2.5L H4, 108,798 miles. Clean title. Report and service records available.",2026-10-31,active
+55,15,DEMV0000000000055,14350,82035,"2018 Subaru Forester, 82,035 miles. Blue with a 2.5L H4. Rebuilt title. Report and service records available.",2026-10-31,active
+56,16,DEMV0000000000056,24448,55272,"Selling my red 2022 Subaru Forester. 2.5L H4 with 55,272 miles. Clean title. Report and service records available.",2026-10-31,active
+57,17,DEMV0000000000057,10081,154509,"2008 Nissan Sentra in green, 154,509 miles. 2.0L I4. Clean title. Report and service records available.",2026-10-31,active
+58,18,DEMV0000000000058,14614,127746,"2012 Nissan Sentra with 127,746 miles and a 2.0L I4. Beige exterior. Clean title. Report and service records available.",2026-10-31,active
+59,19,DEMV0000000000059,19147,100983,"Brown 2016 Nissan Sentra, 1.8L I4, 100,983 miles. Clean title. Report and service records available.",2026-10-31,active
+60,20,DEMV0000000000060,17050,74220,"2020 Nissan Sentra, 74,220 miles. Gold with a 2.0L I4. Salvage title. Frame damage disclosed. Report and service records available.",2026-10-31,active
+61,1,DEMV0000000000061,12463,152457,"Selling my black 2009 Nissan Altima. 2.5L I4 with 152,457 miles. Clean title. Service records available.",2026-10-31,active
+62,2,DEMV0000000000062,16996,125694,"2013 Nissan Altima in white, 125,694 miles. 2.5L I4. Clean title. Service records available.",2026-10-31,active
+63,3,DEMV0000000000063,21529,98931,"2017 Nissan Altima with 98,931 miles and a 2.5L I4. Silver exterior. Clean title. Service records available.",2026-10-31,active
+64,4,DEMV0000000000064,26062,72168,"Gray 2021 Nissan Altima, 2.5L I4, 72,168 miles. Clean title. Service records available.",2026-10-31,active
+65,5,DEMV0000000000065,9200,164405,"2008 Nissan Maxima, 164,405 miles. Blue with a 3.5L V6. Rebuilt title. Service records available.",2026-10-31,active
+66,6,DEMV0000000000066,17278,137642,"Selling my red 2012 Nissan Maxima. 3.5L V6 with 137,642 miles. Clean title. Service records available.",2026-10-31,active
+67,7,DEMV0000000000067,21811,110879,"2016 Nissan Maxima in green, 110,879 miles. 3.5L V6. Clean title. Service records available.",2026-10-31,active
+68,8,DEMV0000000000068,26344,42116,"2020 Nissan Maxima with 42,116 miles and a 3.5L V6. Beige exterior. Clean title. Service records available.",2026-10-31,active
+69,9,DEMV0000000000069,15127,120353,"Brown 2009 Hyundai Elantra, 2.0L I4, 120,353 miles. Clean title. Service records available.",2026-10-31,active
+70,10,DEMV0000000000070,14150,93590,"2013 Hyundai Elantra, 93,590 miles. Gold with a 1.8L I4. Rebuilt title. Frame damage disclosed. Service records available.",2026-10-31,active
+71,11,DEMV0000000000071,24193,66827,"Selling my black 2017 Hyundai Elantra. 2.0L I4 with 66,827 miles. Clean title. Service records available.",2026-10-31,active
+72,12,DEMV0000000000072,28726,40064,"2021 Hyundai Elantra in white, 40,064 miles. 2.0L I4. Clean title. Service records available.",2026-10-31,active
+73,13,DEMV0000000000073,11509,118301,"2010 Hyundai Sonata with 118,301 miles and a 2.4L I4. Silver exterior. Clean title. Service records available.",2026-10-31,active
+74,14,DEMV0000000000074,16042,91538,"Gray 2014 Hyundai Sonata, 2.4L I4, 91,538 miles. Clean title. Service records available.",2026-10-31,active
+75,15,DEMV0000000000075,14800,64775,"2018 Hyundai Sonata, 64,775 miles. Blue with a 2.4L I4. Rebuilt title. Service records available.",2026-10-31,active
+76,16,DEMV0000000000076,25108,38012,"Selling my red 2022 Hyundai Sonata. 2.5L I4 with 38,012 miles. Clean title. Service records available.",2026-10-31,active
+77,17,DEMV0000000000077,12841,123249,"2010 Kia Forte in green, 123,249 miles. 2.0L I4. Clean title. Service records available.",2026-10-31,active
+78,18,DEMV0000000000078,16324,103486,"2013 Kia Forte with 103,486 miles and a 2.0L I4. Beige exterior. Clean title. Service records available.",2026-10-31,active
+79,19,DEMV0000000000079,19807,83723,"Brown 2016 Kia Forte, 2.0L I4, 83,723 miles. Clean title. Service records available.",2026-10-31,active
+80,20,DEMV0000000000080,16750,63960,"2019 Kia Forte, 63,960 miles. Gold with a 2.0L I4. Salvage title. Frame damage disclosed. Service records available.",2026-10-31,active
+81,1,DEMV0000000000081,14173,128197,"Selling my black 2010 Kia Optima. 2.4L I4 with 128,197 miles. Clean title. Service records available.",2026-10-31,active
+82,2,DEMV0000000000082,17656,108434,"2013 Kia Optima in white, 108,434 miles. 2.4L I4. Clean title. Service records available.",2026-10-31,active
+83,3,DEMV0000000000083,21139,88671,"2016 Kia Optima with 88,671 miles and a 2.4L I4. Silver exterior. Clean title. Service records available.",2026-10-31,active
+84,4,DEMV0000000000084,24622,68908,"Gray 2019 Kia Optima, 2.4L I4, 68,908 miles. Clean title. Service records available.",2026-10-31,active
+85,5,DEMV0000000000085,9650,147145,"2008 Ford Fusion, 147,145 miles. Blue with a 2.3L I4. Rebuilt title. Service records available.",2026-10-31,active
+86,6,DEMV0000000000086,17938,120382,"Selling my red 2012 Ford Fusion. 2.5L I4 with 120,382 miles. Clean title. Service records available.",2026-10-31,sold
+87,7,DEMV0000000000087,22471,93619,"2016 Ford Fusion in green, 93,619 miles. 2.5L I4. Clean title. Service records available.",2026-10-31,sold
+88,8,DEMV0000000000088,27004,66856,"2020 Ford Fusion with 66,856 miles and a 2.5L I4. Beige exterior. Clean title. Service records available.",2026-10-31,sold
+89,9,DEMV0000000000089,14737,152093,"Brown 2008 Chevrolet Malibu, 2.4L I4, 152,093 miles. Clean title. Service records available.",2026-10-31,sold
+90,10,DEMV0000000000090,13850,125330,"2012 Chevrolet Malibu, 125,330 miles. Gold with a 2.4L I4. Rebuilt title. Frame damage disclosed. Service records available.",2026-10-31,sold
+91,11,DEMV0000000000091,17803,98567,"Selling my black 2016 Chevrolet Malibu. 1.5L I4 Turbo with 98,567 miles. Clean title. Service records available.",2026-10-31,sold
+92,12,DEMV0000000000092,22336,71804,"2020 Chevrolet Malibu in white, 71,804 miles. 1.5L I4 Turbo. Clean title. Service records available.",2026-10-31,sold
+93,13,DEMV0000000000093,11119,150041,"2009 Volkswagen Jetta with 150,041 miles and a 2.5L I5. Silver exterior. Clean title. Service records available.",2026-10-31,sold
+94,14,DEMV0000000000094,15652,123278,"Gray 2013 Volkswagen Jetta, 2.5L I5, 123,278 miles. Clean title. Service records available.",,draft
+95,15,DEMV0000000000095,14550,96515,"2017 Volkswagen Jetta, 96,515 miles. Blue with a 1.4L I4 Turbo. Rebuilt title. Service records available.",,draft
+96,16,DEMV0000000000096,24718,69752,"Selling my red 2021 Volkswagen Jetta. 1.4L I4 Turbo with 69,752 miles. Clean title. Service records available.",,draft
+97,17,DEMV0000000000097,12451,154989,"2009 Infiniti G37 in green, 154,989 miles. 3.7L V6. Clean title. Service records available.",,draft
+98,18,DEMV0000000000098,13834,149226,"2010 Infiniti G37 with 149,226 miles and a 3.7L V6. Beige exterior. Clean title. Service records available.",,draft
+99,19,DEMV0000000000099,16267,136463,"Brown 2012 Infiniti G37, 3.7L V6, 136,463 miles. Clean title. Service records available.",2026-10-31,removed
+100,20,DEMV0000000000100,12700,130700,"2013 Infiniti G37, 130,700 miles. Gold with a 3.7L V6. Salvage title. Frame damage disclosed. Service records available.",2026-10-31,removed

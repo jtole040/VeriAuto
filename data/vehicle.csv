@@ -1,0 +1,101 @@
+vin,make,model,year,color,engine,title_status,frame_damage
+DEMV0000000000001,Toyota,Corolla,2005,Black,1.8L I4,clean,false
+DEMV0000000000002,Toyota,Corolla,2010,White,1.8L I4,clean,false
+DEMV0000000000003,Toyota,Corolla,2015,Silver,1.8L I4,clean,false
+DEMV0000000000004,Toyota,Corolla,2020,Gray,1.8L I4,clean,false
+DEMV0000000000005,Toyota,Camry,2006,Blue,2.4L I4,rebuilt,false
+DEMV0000000000006,Toyota,Camry,2011,Red,2.5L I4,clean,false
+DEMV0000000000007,Toyota,Camry,2016,Green,2.5L I4,clean,false
+DEMV0000000000008,Toyota,Camry,2021,Beige,2.5L I4,clean,false
+DEMV0000000000009,Toyota,Prius,2007,Brown,1.5L I4 Hybrid,clean,false
+DEMV0000000000010,Toyota,Prius,2012,Gold,1.8L I4 Hybrid,rebuilt,true
+DEMV0000000000011,Toyota,Prius,2017,Black,1.8L I4 Hybrid,clean,false
+DEMV0000000000012,Toyota,Prius,2022,White,1.8L I4 Hybrid,clean,false
+DEMV0000000000013,Toyota,RAV4,2008,Silver,2.4L I4,clean,false
+DEMV0000000000014,Toyota,RAV4,2012,Gray,2.5L I4,clean,false
+DEMV0000000000015,Toyota,RAV4,2016,Blue,2.5L I4,rebuilt,false
+DEMV0000000000016,Toyota,RAV4,2020,Red,2.5L I4,clean,false
+DEMV0000000000017,Honda,Civic,2005,Green,1.7L I4,clean,false
+DEMV0000000000018,Honda,Civic,2010,Beige,1.8L I4,clean,false
+DEMV0000000000019,Honda,Civic,2015,Brown,1.8L I4,clean,false
+DEMV0000000000020,Honda,Civic,2020,Gold,2.0L I4,salvage,true
+DEMV0000000000021,Honda,Accord,2006,Black,2.4L I4,clean,false
+DEMV0000000000022,Honda,Accord,2011,White,2.4L I4,clean,false
+DEMV0000000000023,Honda,Accord,2016,Silver,2.4L I4,clean,false
+DEMV0000000000024,Honda,Accord,2021,Gray,1.5L I4 Turbo,clean,false
+DEMV0000000000025,Honda,CR-V,2007,Blue,2.4L I4,rebuilt,false
+DEMV0000000000026,Honda,CR-V,2012,Red,2.4L I4,clean,false
+DEMV0000000000027,Honda,CR-V,2017,Green,2.4L I4,clean,false
+DEMV0000000000028,Honda,CR-V,2022,Beige,1.5L I4 Turbo,clean,false
+DEMV0000000000029,Honda,Fit,2007,Brown,1.5L I4,clean,false
+DEMV0000000000030,Honda,Fit,2010,Gold,1.5L I4,rebuilt,true
+DEMV0000000000031,Honda,Fit,2015,Black,1.5L I4,clean,false
+DEMV0000000000032,Honda,Fit,2020,White,1.5L I4,clean,false
+DEMV0000000000033,Mazda,Mazda3,2008,Silver,2.0L I4,clean,false
+DEMV0000000000034,Mazda,Mazda3,2012,Gray,2.0L I4,clean,false
+DEMV0000000000035,Mazda,Mazda3,2016,Blue,2.0L I4,rebuilt,false
+DEMV0000000000036,Mazda,Mazda3,2020,Red,2.0L I4,clean,false
+DEMV0000000000037,Mazda,Mazda6,2009,Green,2.5L I4,clean,false
+DEMV0000000000038,Mazda,Mazda6,2013,Beige,2.5L I4,clean,false
+DEMV0000000000039,Mazda,Mazda6,2017,Brown,2.5L I4,clean,false
+DEMV0000000000040,Mazda,Mazda6,2021,Gold,2.5L I4,salvage,true
+DEMV0000000000041,Mazda,CX-5,2013,Black,2.0L I4,clean,false
+DEMV0000000000042,Mazda,CX-5,2015,White,2.5L I4,clean,false
+DEMV0000000000043,Mazda,CX-5,2018,Silver,2.5L I4,clean,false
+DEMV0000000000044,Mazda,CX-5,2021,Gray,2.5L I4,clean,false
+DEMV0000000000045,Subaru,Impreza,2008,Blue,2.5L H4,rebuilt,false
+DEMV0000000000046,Subaru,Impreza,2012,Red,2.0L H4,clean,false
+DEMV0000000000047,Subaru,Impreza,2016,Green,2.0L H4,clean,false
+DEMV0000000000048,Subaru,Impreza,2020,Beige,2.0L H4,clean,false
+DEMV0000000000049,Subaru,Legacy,2009,Brown,2.5L H4,clean,false
+DEMV0000000000050,Subaru,Legacy,2013,Gold,2.5L H4,rebuilt,true
+DEMV0000000000051,Subaru,Legacy,2017,Black,2.5L H4,clean,false
+DEMV0000000000052,Subaru,Legacy,2021,White,2.5L H4,clean,false
+DEMV0000000000053,Subaru,Forester,2010,Silver,2.5L H4,clean,false
+DEMV0000000000054,Subaru,Forester,2014,Gray,2.5L H4,clean,false
+DEMV0000000000055,Subaru,Forester,2018,Blue,2.5L H4,rebuilt,false
+DEMV0000000000056,Subaru,Forester,2022,Red,2.5L H4,clean,false
+DEMV0000000000057,Nissan,Sentra,2008,Green,2.0L I4,clean,false
+DEMV0000000000058,Nissan,Sentra,2012,Beige,2.0L I4,clean,false
+DEMV0000000000059,Nissan,Sentra,2016,Brown,1.8L I4,clean,false
+DEMV0000000000060,Nissan,Sentra,2020,Gold,2.0L I4,salvage,true
+DEMV0000000000061,Nissan,Altima,2009,Black,2.5L I4,clean,false
+DEMV0000000000062,Nissan,Altima,2013,White,2.5L I4,clean,false
+DEMV0000000000063,Nissan,Altima,2017,Silver,2.5L I4,clean,false
+DEMV0000000000064,Nissan,Altima,2021,Gray,2.5L I4,clean,false
+DEMV0000000000065,Nissan,Maxima,2008,Blue,3.5L V6,rebuilt,false
+DEMV0000000000066,Nissan,Maxima,2012,Red,3.5L V6,clean,false
+DEMV0000000000067,Nissan,Maxima,2016,Green,3.5L V6,clean,false
+DEMV0000000000068,Nissan,Maxima,2020,Beige,3.5L V6,clean,false
+DEMV0000000000069,Hyundai,Elantra,2009,Brown,2.0L I4,clean,false
+DEMV0000000000070,Hyundai,Elantra,2013,Gold,1.8L I4,rebuilt,true
+DEMV0000000000071,Hyundai,Elantra,2017,Black,2.0L I4,clean,false
+DEMV0000000000072,Hyundai,Elantra,2021,White,2.0L I4,clean,false
+DEMV0000000000073,Hyundai,Sonata,2010,Silver,2.4L I4,clean,false
+DEMV0000000000074,Hyundai,Sonata,2014,Gray,2.4L I4,clean,false
+DEMV0000000000075,Hyundai,Sonata,2018,Blue,2.4L I4,rebuilt,false
+DEMV0000000000076,Hyundai,Sonata,2022,Red,2.5L I4,clean,false
+DEMV0000000000077,Kia,Forte,2010,Green,2.0L I4,clean,false
+DEMV0000000000078,Kia,Forte,2013,Beige,2.0L I4,clean,false
+DEMV0000000000079,Kia,Forte,2016,Brown,2.0L I4,clean,false
+DEMV0000000000080,Kia,Forte,2019,Gold,2.0L I4,salvage,true
+DEMV0000000000081,Kia,Optima,2010,Black,2.4L I4,clean,false
+DEMV0000000000082,Kia,Optima,2013,White,2.4L I4,clean,false
+DEMV0000000000083,Kia,Optima,2016,Silver,2.4L I4,clean,false
+DEMV0000000000084,Kia,Optima,2019,Gray,2.4L I4,clean,false
+DEMV0000000000085,Ford,Fusion,2008,Blue,2.3L I4,rebuilt,false
+DEMV0000000000086,Ford,Fusion,2012,Red,2.5L I4,clean,false
+DEMV0000000000087,Ford,Fusion,2016,Green,2.5L I4,clean,false
+DEMV0000000000088,Ford,Fusion,2020,Beige,2.5L I4,clean,false
+DEMV0000000000089,Chevrolet,Malibu,2008,Brown,2.4L I4,clean,false
+DEMV0000000000090,Chevrolet,Malibu,2012,Gold,2.4L I4,rebuilt,true
+DEMV0000000000091,Chevrolet,Malibu,2016,Black,1.5L I4 Turbo,clean,false
+DEMV0000000000092,Chevrolet,Malibu,2020,White,1.5L I4 Turbo,clean,false
+DEMV0000000000093,Volkswagen,Jetta,2009,Silver,2.5L I5,clean,false
+DEMV0000000000094,Volkswagen,Jetta,2013,Gray,2.5L I5,clean,false
+DEMV0000000000095,Volkswagen,Jetta,2017,Blue,1.4L I4 Turbo,rebuilt,false
+DEMV0000000000096,Volkswagen,Jetta,2021,Red,1.4L I4 Turbo,clean,false
+DEMV0000000000097,Infiniti,G37,2009,Green,3.7L V6,clean,false
+DEMV0000000000098,Infiniti,G37,2010,Beige,3.7L V6,clean,false
+DEMV0000000000099,Infiniti,G37,2012,Brown,3.7L V6,clean,false
+DEMV0000000000100,Infiniti,G37,2013,Gold,3.7L V6,salvage,true

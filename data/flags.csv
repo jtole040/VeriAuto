@@ -1,0 +1,11 @@
+user_id,listing_id,reason,date_flagged,review_status
+12,7,Price looks too high.,2026-11-02,pending
+19,14,Mileage seems incorrect.,2026-11-02,pending
+6,21,Vehicle details do not match.,2026-11-02,pending
+13,28,Possible duplicate listing.,2026-11-02,pending
+20,35,Title information is unclear.,2026-11-02,pending
+7,42,Description needs more details.,2026-11-02,pending
+14,49,Seller information is incomplete.,2026-11-02,pending
+1,56,Listing appears outdated.,2026-11-02,pending
+8,63,Vehicle condition is unclear.,2026-11-02,dismissed
+15,70,History information is missing.,2026-11-02,dismissed

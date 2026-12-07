@@ -1,7 +1,9 @@
 #! /bin/bash
 # Rebuilds the VeriAuto database from scratch
 #
-# for the first time run the following commands first (run all the commands from the VeriAuto folder)
+# run the following commands from the VeriAuto folder
+#
+# for the first time run the following commands first
 #   source ./scripts/startPostgreSQL.sh
 #   source ./scripts/createPostgreDB.sh
 #

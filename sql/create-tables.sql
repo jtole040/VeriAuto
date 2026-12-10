@@ -96,31 +96,18 @@ CREATE TABLE flags (
 );
 
 -- Part C: Load data
+-- must be in one line
 
-COPY users(user_id, first_name, last_name, email, phone)
-FROM '/home/csmajs/drami201/VeriAuto/data/users.csv'
-WITH (FORMAT csv, DELIMITER ',', HEADER true);
+\copy users(user_id, first_name, last_name, email, phone) FROM 'data/users.csv' WITH (FORMAT csv, HEADER true)
 
-COPY vehicle(vin, make, model, year, color, engine, title_status, frame_damage)
-FROM '/home/csmajs/drami201/VeriAuto/data/vehicle.csv'
-WITH (FORMAT csv, DELIMITER ',', HEADER true);
+\copy vehicle(vin, make, model, year, color, engine, title_status, frame_damage) FROM 'data/vehicle.csv' WITH (FORMAT csv, HEADER true)
 
-COPY vehicle_history_report(report_id, vin, uploaded_by, provider, report_date, document, accident_reported, one_owner, personal_use_only)
-FROM '/home/csmajs/drami201/VeriAuto/data/vehicle_history_report.csv'
-WITH (FORMAT csv, DELIMITER ',', HEADER true);
+\copy vehicle_history_report(report_id, vin, uploaded_by, provider, report_date, document, accident_reported, one_owner, personal_use_only) FROM 'data/vehicle_history_report.csv' WITH (FORMAT csv, HEADER true)
 
-COPY service_record(record_id, vin, added_by, service_date, mileage_at_service, service_description, document)
-FROM '/home/csmajs/drami201/VeriAuto/data/service_record.csv'
-WITH (FORMAT csv, DELIMITER ',', HEADER true);
+\copy service_record(record_id, vin, added_by, service_date, mileage_at_service, service_description, document) FROM 'data/service_record.csv' WITH (FORMAT csv, HEADER true)
 
-COPY listing(listing_id, seller_id, vin, asking_price, mileage, description, date_posted, status)
-FROM '/home/csmajs/drami201/VeriAuto/data/listing.csv'
-WITH (FORMAT csv, DELIMITER ',', HEADER true);
+\copy listing(listing_id, seller_id, vin, asking_price, mileage, description, date_posted, status) FROM 'data/listing.csv' WITH (FORMAT csv, HEADER true)
 
-COPY saves(user_id, listing_id, date_saved)
-FROM '/home/csmajs/drami201/VeriAuto/data/saves.csv'
-WITH (FORMAT csv, DELIMITER ',', HEADER true);
+\copy saves(user_id, listing_id, date_saved) FROM 'data/saves.csv' WITH (FORMAT csv, HEADER true)
 
-COPY flags(user_id, listing_id, reason, date_flagged, review_status)
-FROM '/home/csmajs/drami201/VeriAuto/data/flags.csv'
-WITH (FORMAT csv, DELIMITER ',', HEADER true);
+\copy flags(user_id, listing_id, reason, date_flagged, review_status) FROM 'data/flags.csv' WITH (FORMAT csv, HEADER true)

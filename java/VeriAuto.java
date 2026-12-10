@@ -247,7 +247,7 @@ public class VeriAuto {
             System.out.println("---------");
             System.out.println("1. Insert Records");
             System.out.println("2. Search cars (make/model, price, mileage)");
-            System.out.println("3. Update Records");
+            System.out.println("3. Mark my listing sold");
             System.out.println("4. Delete Records (unsave a listing)");
             System.out.println("5. Find cars by color");
             System.out.println("6. Find Clean Cars (No Accidents)");
@@ -260,7 +260,7 @@ public class VeriAuto {
             switch (readChoice()){
                case 1: InsertRecords(esql); break;
                case 2: SearchCars(esql); break;
-               case 3: UpdateRecords(esql); break;
+               case 3: MarkListingSold(esql); break;
                case 4: DeleteRecords(esql); break;
                case 5: FindCarsByColor(esql); break;
                case 6: CleanSellers(esql); break;
@@ -536,4 +536,42 @@ public class VeriAuto {
          System.err.println (e.getMessage());
       }
    }//end ViewMyFlags
+   
+
+   public static void MarkListingSold(VeriAuto esql){
+      try{
+         // 1. show the user's active listings so they know the ids
+         String query =
+            "SELECT L.listing_id, V.make, V.model, V.year, L.asking_price " +
+            "FROM listing L, vehicle V " +
+            "WHERE L.vin = V.vin AND L.status = 'active' " +
+            "AND L.seller_id = CAST(? AS INTEGER) " +
+            "ORDER BY L.listing_id";
+         int count = esql.executeQuery(query, String.valueOf(currentUserId));
+         if (count == 0) {
+            System.out.println("You have no active listings.");
+            return;
+         }
+
+         // 2. ask which one sold
+         System.out.print("\tEnter listing id to mark as sold: ");
+         String listingId = in.readLine().trim();
+
+         // 3. update only if it's theirs and still active
+         String sql =
+            "UPDATE listing SET status = 'sold' " +
+            "WHERE listing_id = CAST(? AS INTEGER) " +
+            "AND seller_id = CAST(? AS INTEGER) " +
+            "AND status = 'active'";
+         String[] inputs = { listingId, String.valueOf(currentUserId) };
+         int rows = esql.executeUpdate(sql, inputs);
+
+         if (rows == 0)
+            System.out.println("Error: that listing isn't one of your active listings.");
+         else
+            System.out.println("Listing " + listingId + " marked as sold.");
+      }catch(Exception e){
+         System.err.println(e.getMessage());
+      }
+   }//end MarkListingSold
 }//end VeriAuto

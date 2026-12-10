@@ -892,7 +892,7 @@ public class VeriAuto {
             "FROM listing L JOIN vehicle V ON L.vin = V.vin " +
             "WHERE L.status = 'active' " +
             "GROUP BY V.make, V.model " +
-            "ORDER BY V.make, V.model";
+            "ORDER BY average_price DESC";
 
          int count = esql.executeQuery(query);
 

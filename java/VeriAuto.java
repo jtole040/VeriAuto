@@ -156,13 +156,13 @@ public class VeriAuto {
       while (rs.next()){
          if(outputHeader){
             for(int i = 1; i <= numCol; i++){
-               System.out.print(rsmd.getColumnName(i) + "\t");
+               System.out.printf("%-18s ", rsmd.getColumnName(i));
             }
             System.out.println();
             outputHeader = false;
          }
          for (int i=1; i<=numCol; ++i)
-            System.out.print (rs.getString (i) + "\t");
+            System.out.printf("%-18s ", rs.getString (i));
          System.out.println ();
          ++rowCount;
       }//end while
@@ -218,6 +218,7 @@ public class VeriAuto {
             System.out.println("3. Update Records");
             System.out.println("4. Delete Records");
             System.out.println("5. Find cars by color");
+            System.out.println("6. Find Clean Cars (No Accidents)");
             System.out.println("9. < EXIT");
 
             switch (readChoice()){
@@ -226,6 +227,7 @@ public class VeriAuto {
                case 3: UpdateRecords(esql); break;
                case 4: DeleteRecords(esql); break;
                case 5: FindCarsByColor(esql); break;
+               case 6: CleanSellers(esql); break;
                case 9: keepon = false; break;
                default : System.out.println("Unrecognized choice!"); break;
             }//end switch
@@ -310,5 +312,26 @@ public class VeriAuto {
          System.err.println (e.getMessage());
       }
    }//end FindCarsByColor
+
+   // Displays clean cars for buyers: active listings with a clean title, frame damage, 
+   // and no history report that shows an accident.
+   public static void CleanSellers(VeriAuto esql){
+      try{
+         String query = "SELECT L.listing_id, V.year, V.make, V.model, L.asking_price, L.mileage " +
+                        "FROM listing L " +
+                        "JOIN vehicle V ON V.vin = L.vin " +
+                        "WHERE L.status = 'active' " +
+                        "AND V.title_status = 'clean' AND V.frame_damage = false " +
+                        "AND EXISTS (SELECT * FROM vehicle_history_report R WHERE R.vin = V.vin) " +
+                        "AND NOT EXISTS (SELECT * FROM vehicle_history_report R " +
+                        "                WHERE R.vin = V.vin AND R.accident_reported = true) " +
+                        "ORDER BY L.asking_price";
+
+         int rowCount = esql.executeQuery(query);
+         System.out.println ("total row(s): " + rowCount);
+      }catch(Exception e){
+         System.err.println (e.getMessage());
+      }
+   }//end CleanSellers
 
 }//end VeriAuto

@@ -58,7 +58,6 @@ CREATE TABLE vehicle_history_report (
     one_owner BOOLEAN,
     personal_use_only BOOLEAN,
     PRIMARY KEY (report_id),
-    UNIQUE (vin),
     FOREIGN KEY (vin) REFERENCES vehicle(vin),
     FOREIGN KEY (uploaded_by) REFERENCES users(user_id)
 );

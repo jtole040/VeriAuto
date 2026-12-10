@@ -52,11 +52,11 @@ CREATE TABLE vehicle_history_report (
     uploaded_by INTEGER NOT NULL,
     provider VARCHAR(50) NOT NULL,
     report_date DATE NOT NULL,
-    document VARCHAR(250) NOT NULL,
-    document_pdf BYTEA,
     accident_reported BOOLEAN,
-    one_owner BOOLEAN,
+    owner_count INTEGER CHECK (owner_count >= 1),
     personal_use_only BOOLEAN,
+    last_recorded_mileage INTEGER CHECK (last_recorded_mileage >= 0),
+    lastmileage_recorded_date DATE,
     PRIMARY KEY (report_id),
     FOREIGN KEY (vin) REFERENCES vehicle(vin),
     FOREIGN KEY (uploaded_by) REFERENCES users(user_id)
@@ -102,7 +102,7 @@ CREATE TABLE flags (
 
 \copy vehicle(vin, make, model, year, color, engine, title_status, frame_damage) FROM 'data/vehicle.csv' WITH (FORMAT csv, HEADER true)
 
-\copy vehicle_history_report(report_id, vin, uploaded_by, provider, report_date, document, accident_reported, one_owner, personal_use_only) FROM 'data/vehicle_history_report.csv' WITH (FORMAT csv, HEADER true)
+\copy vehicle_history_report(report_id, vin, uploaded_by, provider, report_date, accident_reported, owner_count, personal_use_only, last_recorded_mileage, lastmileage_recorded_date) FROM 'data/vehicle_history_report.csv' WITH (FORMAT csv, HEADER true)
 
 \copy service_record(record_id, vin, added_by, service_date, mileage_at_service, service_description, document) FROM 'data/service_record.csv' WITH (FORMAT csv, HEADER true)
 

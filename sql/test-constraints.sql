@@ -77,14 +77,17 @@ ROLLBACK;
 
 --Valid Inserts
 
---A vehicle can have many history reports (second report for vehicle 1)
+-- A vehicle can have many history reports (second report for vehicle 1).
 BEGIN;
- 
+
 INSERT INTO vehicle_history_report
-    (report_id, vin, uploaded_by, provider, report_date, document,
-     accident_reported, one_owner, personal_use_only)
-VALUES (61, 'DEMV0000000000001', 1, 'VeriAuto Synthetic Demo', '2026-11-10',
-        'documents/reports/demo_report_061.pdf', false, false, true);
+    (report_id, vin, uploaded_by, provider, report_date,
+     accident_reported, owner_count, personal_use_only,
+     last_recorded_mileage, lastmileage_recorded_date)
+VALUES
+    (61, 'DEMV0000000000001', 1, 'VeriAuto Synthetic Demo', '2026-11-10',
+     false, 2, true, 148237, '2026-10-31');
+
 ROLLBACK;
 
 --A sold vehicle can be relisted (vehicle 86 gets a new active listing)

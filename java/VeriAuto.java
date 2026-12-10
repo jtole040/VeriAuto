@@ -241,19 +241,21 @@ public class VeriAuto {
          esql = new VeriAuto (dbname, dbport, user, "");
          Login(esql);
 
-         boolean keepon = true;
+                  boolean keepon = true;
          while(keepon) {
-            System.out.println("MAIN MENU");
+            System.out.println("\nMAIN MENU");
             System.out.println("---------");
             System.out.println("1. Insert Records");
-            System.out.println("2. Search and Retrieve Records");
+            System.out.println("2. Search cars (make/model, price, mileage)");
             System.out.println("3. Update Records");
-            System.out.println("4. Delete Records");
+            System.out.println("4. Delete Records (unsave a listing)");
             System.out.println("5. Find cars by color");
             System.out.println("6. Find Clean Cars (No Accidents)");
             System.out.println("7. Save a listing");
             System.out.println("8. View my saved listings");
-            System.out.println("9. < EXIT");
+            System.out.println("9. View my reports");
+            System.out.println("10. Report a listing");
+            System.out.println("0. < EXIT");
 
             switch (readChoice()){
                case 1: InsertRecords(esql); break;
@@ -264,7 +266,9 @@ public class VeriAuto {
                case 6: CleanSellers(esql); break;
                case 7: SaveListing(esql); break;
                case 8: ViewSavedListings(esql); break;
-               case 9: keepon = false; break;
+               case 9: ViewMyFlags(esql); break;
+               case 10: FlagListing(esql); break;
+               case 0: keepon = false; break;
                default : System.out.println("Unrecognized choice!"); break;
             }//end switch
          }//end while
@@ -400,8 +404,7 @@ public class VeriAuto {
       try{
          System.out.print("\tListing ID to save: ");
          int listingId = Integer.parseInt(in.readLine().trim());
-
-         String[] inputs = { String.valueOf(currentUserId), listingId };
+         String[] inputs = { String.valueOf(currentUserId), String.valueOf(listingId) };
          esql.executeUpdate("INSERT INTO saves (user_id, listing_id, date_saved) " +
                             "VALUES (CAST(? AS INTEGER), CAST(? AS INTEGER), CURRENT_DATE)", inputs);
          System.out.println("Success: listing " + listingId + " saved.");
@@ -476,4 +479,61 @@ public class VeriAuto {
       }
    }//end SearchCars
 
+   // Flag (report) an active listing that isn't the user's own.
+   // INSERT ... SELECT only inserts if the listing is active and not theirs.
+   public static void FlagListing(VeriAuto esql){
+      try{
+         System.out.print("\tListing ID to report: ");
+         int listingId = Integer.parseInt(in.readLine().trim());
+         System.out.print("\tReason: ");
+         String reason = in.readLine().trim();
+         if (reason.isEmpty()){
+            System.out.println("Error: please give a reason.");
+            return;
+         }
+
+         String sql = "INSERT INTO flags (user_id, listing_id, reason, date_flagged, review_status) " +
+                      "SELECT CAST(? AS INTEGER), L.listing_id, ?, CURRENT_DATE, 'pending' " +
+                      "FROM listing L " +
+                      "WHERE L.listing_id = CAST(? AS INTEGER) " +
+                      "AND L.status = 'active' " +
+                      "AND L.seller_id <> CAST(? AS INTEGER)";
+         String uid = String.valueOf(currentUserId);
+         String[] inputs = { uid, reason, String.valueOf(listingId), uid };
+         int rows = esql.executeUpdate(sql, inputs);
+
+         if (rows == 0)
+            System.out.println("Error: you can only report active listings that aren't yours.");
+         else
+            System.out.println("Success: listing " + listingId + " reported. A moderator will review it.");
+      }catch(NumberFormatException e){
+         System.out.println("Error: listing ID must be a number.");
+      }catch(SQLException e){
+         if (e.getMessage().contains("duplicate key"))
+            System.out.println("Error: you already reported that listing.");
+         else
+            System.out.println("Error: " + e.getMessage());
+      }catch(Exception e){
+         System.out.println("Error: " + e.getMessage());
+      }
+   }//end FlagListing
+
+
+   // Show the listings the logged-in user has reported, and their review status.
+   public static void ViewMyFlags(VeriAuto esql){
+      try{
+         String query = "SELECT F.listing_id, V.make, V.model, F.reason, F.date_flagged, F.review_status " +
+                        "FROM flags F " +
+                        "JOIN listing L ON L.listing_id = F.listing_id " +
+                        "JOIN vehicle V ON V.vin = L.vin " +
+                        "WHERE F.user_id = CAST(? AS INTEGER) " +
+                        "ORDER BY F.date_flagged DESC";
+
+         int rowCount = esql.executeQuery(query, String.valueOf(currentUserId));
+         if (rowCount == 0) System.out.println("You haven't reported any listings.");
+         else System.out.println ("total row(s): " + rowCount);
+      }catch(Exception e){
+         System.err.println (e.getMessage());
+      }
+   }//end ViewMyFlags
 }//end VeriAuto

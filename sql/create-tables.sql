@@ -58,7 +58,6 @@ CREATE TABLE vehicle_history_report (
     one_owner BOOLEAN,
     personal_use_only BOOLEAN,
     PRIMARY KEY (report_id),
-    UNIQUE (vin),
     FOREIGN KEY (vin) REFERENCES vehicle(vin),
     FOREIGN KEY (uploaded_by) REFERENCES users(user_id)
 );
@@ -99,29 +98,29 @@ CREATE TABLE flags (
 -- Part C: Load data
 
 COPY users(user_id, first_name, last_name, email, phone)
-FROM '/home/csmajs/cgarc418/VeriAuto/data/users.csv'
+FROM '/home/csmajs/drami201/VeriAuto/data/users.csv'
 WITH (FORMAT csv, DELIMITER ',', HEADER true);
 
 COPY vehicle(vin, make, model, year, color, engine, title_status, frame_damage)
-FROM '/home/csmajs/cgarc418/VeriAuto/data/vehicle.csv'
+FROM '/home/csmajs/drami201/VeriAuto/data/vehicle.csv'
 WITH (FORMAT csv, DELIMITER ',', HEADER true);
 
 COPY vehicle_history_report(report_id, vin, uploaded_by, provider, report_date, document, accident_reported, one_owner, personal_use_only)
-FROM '/home/csmajs/cgarc418/VeriAuto/data/vehicle_history_report.csv'
+FROM '/home/csmajs/drami201/VeriAuto/data/vehicle_history_report.csv'
 WITH (FORMAT csv, DELIMITER ',', HEADER true);
 
 COPY service_record(record_id, vin, added_by, service_date, mileage_at_service, service_description, document)
-FROM '/home/csmajs/cgarc418/VeriAuto/data/service_record.csv'
+FROM '/home/csmajs/drami201/VeriAuto/data/service_record.csv'
 WITH (FORMAT csv, DELIMITER ',', HEADER true);
 
 COPY listing(listing_id, seller_id, vin, asking_price, mileage, description, date_posted, status)
-FROM '/home/csmajs/cgarc418/VeriAuto/data/listing.csv'
+FROM '/home/csmajs/drami201/VeriAuto/data/listing.csv'
 WITH (FORMAT csv, DELIMITER ',', HEADER true);
 
 COPY saves(user_id, listing_id, date_saved)
-FROM '/home/csmajs/cgarc418/VeriAuto/data/saves.csv'
+FROM '/home/csmajs/drami201/VeriAuto/data/saves.csv'
 WITH (FORMAT csv, DELIMITER ',', HEADER true);
 
 COPY flags(user_id, listing_id, reason, date_flagged, review_status)
-FROM '/home/csmajs/cgarc418/VeriAuto/data/flags.csv'
+FROM '/home/csmajs/drami201/VeriAuto/data/flags.csv'
 WITH (FORMAT csv, DELIMITER ',', HEADER true);

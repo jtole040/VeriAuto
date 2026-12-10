@@ -138,6 +138,34 @@ public class VeriAuto {
       return rowCount;
    }//end executeQuery
 
+      /**
+    * Same as executeQuery(query, input), but for queries with several ?s.
+    * inputs[0] fills the first ?, inputs[1] the second, and so on.
+    */
+   public int executeQuery (String query, String[] inputs) throws SQLException {
+      PreparedStatement stmt = this._connection.prepareStatement (query);
+      for (int i = 0; i < inputs.length; i++)
+         stmt.setString (i + 1, inputs[i]);
+
+      ResultSet rs = stmt.executeQuery ();
+      int rowCount = printResult(rs);
+      stmt.close ();
+      return rowCount;
+   }//end executeQuery
+
+   /**
+    * Runs an INSERT, UPDATE or DELETE that has ?s filled in by the user.
+    * @return how many rows were changed (0 means nothing matched)
+    */
+   public int executeUpdate (String sql, String[] inputs) throws SQLException {
+      PreparedStatement stmt = this._connection.prepareStatement (sql);
+      for (int i = 0; i < inputs.length; i++)
+         stmt.setString (i + 1, inputs[i]);
+
+      int rows = stmt.executeUpdate ();
+      stmt.close ();
+      return rows;
+   }//end executeUpdate
    /**
     * Method to output the rows of a query result to standard out.
     *
@@ -229,7 +257,7 @@ public class VeriAuto {
 
             switch (readChoice()){
                case 1: InsertRecords(esql); break;
-               case 2: SearchRecords(esql); break;
+               case 2: SearchCars(esql); break;
                case 3: UpdateRecords(esql); break;
                case 4: DeleteRecords(esql); break;
                case 5: FindCarsByColor(esql); break;
@@ -373,13 +401,9 @@ public class VeriAuto {
          System.out.print("\tListing ID to save: ");
          int listingId = Integer.parseInt(in.readLine().trim());
 
-         String insert = "INSERT INTO saves (user_id, listing_id, date_saved) VALUES (?, ?, CURRENT_DATE)";
-         PreparedStatement stmt = esql._connection.prepareStatement(insert);
-         stmt.setInt(1, currentUserId);
-         stmt.setInt(2, listingId);
-         stmt.executeUpdate();
-         stmt.close();
-
+         String[] inputs = { String.valueOf(currentUserId), listingId };
+         esql.executeUpdate("INSERT INTO saves (user_id, listing_id, date_saved) " +
+                            "VALUES (CAST(? AS INTEGER), CAST(? AS INTEGER), CURRENT_DATE)", inputs);
          System.out.println("Success: listing " + listingId + " saved.");
       }catch(NumberFormatException e){
          System.out.println("Error: listing ID must be a number.");
@@ -411,5 +435,45 @@ public class VeriAuto {
          System.err.println (e.getMessage());
       }
    }//end ViewSavedListings
+
+   // Search active listings by make/model, max price, and max mileage.
+   // Any filter left blank is skipped.
+   public static void SearchCars(VeriAuto esql){
+      try{
+         System.out.print("\tMake or model (Enter to skip): ");
+         String term = in.readLine().trim();
+         System.out.print("\tMax price (Enter to skip): ");
+         String maxPrice = in.readLine().trim();
+         System.out.print("\tMax mileage (Enter to skip): ");
+         String maxMiles = in.readLine().trim();
+
+         // blank filters become "match everything" values
+         String pattern = "%" + term + "%";
+         if (maxPrice.isEmpty()) maxPrice = "99999999";
+         if (maxMiles.isEmpty()) maxMiles = "2147483647";
+         Double.parseDouble(maxPrice);   // checks they're numbers
+         Integer.parseInt(maxMiles);
+
+         String query = "SELECT L.listing_id, V.year, V.make, V.model, L.asking_price, L.mileage " +
+                        "FROM listing L JOIN vehicle V ON V.vin = L.vin " +
+                        "WHERE L.status = 'active' " +
+                        "AND (LOWER(V.make) LIKE LOWER(?) OR LOWER(V.model) LIKE LOWER(?)) " +
+                        "AND L.asking_price <= CAST(? AS NUMERIC) " +
+                        "AND L.mileage <= CAST(? AS INTEGER) " +
+                        "ORDER BY L.asking_price LIMIT 200";
+
+         String[] inputs = { pattern, pattern, maxPrice, maxMiles };
+         int rowCount = esql.executeQuery(query, inputs);
+
+         if (rowCount == 0) System.out.println("No cars match your search.");
+         else System.out.println ("total row(s): " + rowCount);
+      }catch(NumberFormatException e){
+         System.out.println("Error: price and mileage must be numbers.");
+      }catch(SQLException e){
+         System.out.println("Error: " + e.getMessage());
+      }catch(Exception e){
+         System.out.println("Error: " + e.getMessage());
+      }
+   }//end SearchCars
 
 }//end VeriAuto

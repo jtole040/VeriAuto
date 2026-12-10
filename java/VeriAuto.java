@@ -34,6 +34,9 @@ public class VeriAuto {
    // This variable can be global for convenience.
    static BufferedReader in = new BufferedReader(
                                 new InputStreamReader(System.in));
+      
+   // the user_id of whoever logged in; used by save and view saved
+   static int currentUserId = -1;
 
    /**
     * Creates a new instance of VeriAuto and connects to the database
@@ -208,6 +211,7 @@ public class VeriAuto {
          String dbport = args[1];
          String user = args[2];
          esql = new VeriAuto (dbname, dbport, user, "");
+         Login(esql);
 
          boolean keepon = true;
          while(keepon) {
@@ -219,6 +223,8 @@ public class VeriAuto {
             System.out.println("4. Delete Records");
             System.out.println("5. Find cars by color");
             System.out.println("6. Find Clean Cars (No Accidents)");
+            System.out.println("7. Save a listing");
+            System.out.println("8. View my saved listings");
             System.out.println("9. < EXIT");
 
             switch (readChoice()){
@@ -228,6 +234,8 @@ public class VeriAuto {
                case 4: DeleteRecords(esql); break;
                case 5: FindCarsByColor(esql); break;
                case 6: CleanSellers(esql); break;
+               case 7: SaveListing(esql); break;
+               case 8: ViewSavedListings(esql); break;
                case 9: keepon = false; break;
                default : System.out.println("Unrecognized choice!"); break;
             }//end switch
@@ -333,5 +341,75 @@ public class VeriAuto {
          System.err.println (e.getMessage());
       }
    }//end CleanSellers
+
+   // Log in by email (email is UNIQUE) and it remembers the user's ID.
+   // We could delete this or do the login another way I just added it for now for the SaveListing Query
+   public static void Login(VeriAuto esql){
+      while (currentUserId == -1){
+         try{
+            System.out.print("Log in with your email: ");
+            String email = in.readLine().trim().toLowerCase();
+
+            PreparedStatement stmt = esql._connection.prepareStatement(
+               "SELECT user_id, first_name FROM users WHERE LOWER(email) = ?");
+            stmt.setString(1, email);
+            ResultSet rs = stmt.executeQuery();
+            if (rs.next()){
+               currentUserId = rs.getInt(1);
+               System.out.println("Welcome, " + rs.getString(2) + "! (user ID " + currentUserId + ")\n");
+            }else{
+               System.out.println("No account with that email. Try again.");
+            }
+            stmt.close();
+         }catch(Exception e){
+            System.out.println("Error: " + e.getMessage());
+         }
+      }
+   }//end Login
+
+   // Save a listing for the logged-in user. The (user_id, listing_id) key stops duplicates.
+   public static void SaveListing(VeriAuto esql){
+      try{
+         System.out.print("\tListing ID to save: ");
+         int listingId = Integer.parseInt(in.readLine().trim());
+
+         String insert = "INSERT INTO saves (user_id, listing_id, date_saved) VALUES (?, ?, CURRENT_DATE)";
+         PreparedStatement stmt = esql._connection.prepareStatement(insert);
+         stmt.setInt(1, currentUserId);
+         stmt.setInt(2, listingId);
+         stmt.executeUpdate();
+         stmt.close();
+
+         System.out.println("Success: listing " + listingId + " saved.");
+      }catch(NumberFormatException e){
+         System.out.println("Error: listing ID must be a number.");
+      }catch(SQLException e){
+         if (e.getMessage().contains("duplicate key"))
+            System.out.println("Error: you already saved that listing.");
+         else if (e.getMessage().contains("foreign key"))
+            System.out.println("Error: that listing doesn't exist.");
+         else
+            System.out.println("Error: " + e.getMessage());
+      }catch(Exception e){
+         System.out.println("Error: " + e.getMessage());
+      }
+   }//end SaveListing
+
+   // Show every listing the logged-in user has saved, with car details.
+   public static void ViewSavedListings(VeriAuto esql){
+      try{
+         String query = "SELECT L.listing_id, V.year, V.make, V.model, L.asking_price, L.status, S.date_saved " +
+                        "FROM saves S " +
+                        "JOIN listing L ON L.listing_id = S.listing_id " +
+                        "JOIN vehicle V ON V.vin = L.vin " +
+                        "WHERE S.user_id = CAST(? AS INTEGER) " +
+                        "ORDER BY S.date_saved DESC";
+
+         int rowCount = esql.executeQuery(query, String.valueOf(currentUserId));
+         System.out.println ("total row(s): " + rowCount);
+      }catch(Exception e){
+         System.err.println (e.getMessage());
+      }
+   }//end ViewSavedListings
 
 }//end VeriAuto

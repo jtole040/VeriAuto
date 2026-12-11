@@ -1,4 +1,4 @@
-NALYZE;
+ANALYZE;
 
 \echo '===== Option 2 (Search cars): active Toyotas under $15,000 and 150,000 miles ====='
 \echo '      Index: vehicle_make_idx (make)'

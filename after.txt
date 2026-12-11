@@ -1,0 +1,45 @@
+ANALYZE
+===== Option 2 (Search cars): active Toyotas under $15,000 and 150,000 miles =====
+      Index: vehicle_make_idx (make)
+                                                                         QUERY PLAN                                                                         
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=345.04..345.62 rows=232 width=100) (actual time=2.020..2.031 rows=306 loops=1)
+   Sort Key: l.asking_price
+   Sort Method: quicksort  Memory: 68kB
+   ->  Hash Join  (cost=307.69..335.92 rows=232 width=100) (actual time=1.666..1.882 rows=306 loops=1)
+         Hash Cond: (u.user_id = l.seller_id)
+         ->  Seq Scan on users u  (cost=0.00..21.00 rows=1000 width=55) (actual time=0.003..0.073 rows=1000 loops=1)
+         ->  Hash  (cost=304.79..304.79 rows=232 width=37) (actual time=1.652..1.653 rows=306 loops=1)
+               Buckets: 1024  Batches: 1  Memory Usage: 30kB
+               ->  Hash Join  (cost=96.48..304.79 rows=232 width=37) (actual time=0.382..1.596 rows=306 loops=1)
+                     Hash Cond: (l.vin = v.vin)
+                     ->  Seq Scan on listing l  (cost=0.00..204.50 rows=1451 width=38) (actual time=0.003..1.073 rows=1172 loops=1)
+                           Filter: ((asking_price <= '15000'::numeric) AND (mileage <= 150000) AND ((status)::text = 'active'::text))
+                           Rows Removed by Filter: 3828
+                     ->  Hash  (cost=86.48..86.48 rows=800 width=35) (actual time=0.374..0.374 rows=800 loops=1)
+                           Buckets: 1024  Batches: 1  Memory Usage: 62kB
+                           ->  Bitmap Heap Scan on vehicle v  (cost=18.48..86.48 rows=800 width=35) (actual time=0.082..0.237 rows=800 loops=1)
+                                 Recheck Cond: (lower((make)::text) = 'toyota'::text)
+                                 Heap Blocks: exact=55
+                                 ->  Bitmap Index Scan on vehicle_make_idx  (cost=0.00..18.28 rows=800 width=0) (actual time=0.073..0.073 rows=800 loops=1)
+                                       Index Cond: (lower((make)::text) = 'toyota'::text)
+ Planning time: 0.420 ms
+ Execution time: 2.067 ms
+(22 rows)
+
+===== Option 5 (Find cars by color): white cars =====
+      Index: vehicle_color_idx (color)
+                                                             QUERY PLAN                                                              
+-------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=106.30..107.83 rows=609 width=40) (actual time=0.745..0.777 rows=609 loops=1)
+   Sort Key: make, model, year
+   Sort Method: quicksort  Memory: 72kB
+   ->  Bitmap Heap Scan on vehicle v  (cost=13.00..78.14 rows=609 width=40) (actual time=0.061..0.200 rows=609 loops=1)
+         Recheck Cond: (lower((color)::text) = 'white'::text)
+         Heap Blocks: exact=56
+         ->  Bitmap Index Scan on vehicle_color_idx  (cost=0.00..12.85 rows=609 width=0) (actual time=0.053..0.053 rows=609 loops=1)
+               Index Cond: (lower((color)::text) = 'white'::text)
+ Planning time: 0.055 ms
+ Execution time: 0.804 ms
+(10 rows)
+

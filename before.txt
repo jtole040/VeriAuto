@@ -1,0 +1,39 @@
+ANALYZE
+===== Option 2 (Search cars): active Toyotas under $15,000 and 150,000 miles =====
+      Index: vehicle_make_idx (make)
+                                                            QUERY PLAN                                                             
+-----------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=343.11..343.13 rows=7 width=100) (actual time=3.247..3.259 rows=306 loops=1)
+   Sort Key: l.asking_price
+   Sort Method: quicksort  Memory: 68kB
+   ->  Nested Loop  (cost=131.59..343.01 rows=7 width=100) (actual time=1.538..3.105 rows=306 loops=1)
+         ->  Hash Join  (cost=131.31..340.62 rows=7 width=37) (actual time=1.533..2.729 rows=306 loops=1)
+               Hash Cond: (l.vin = v.vin)
+               ->  Seq Scan on listing l  (cost=0.00..205.50 rows=1451 width=38) (actual time=0.005..1.057 rows=1172 loops=1)
+                     Filter: ((asking_price <= '15000'::numeric) AND (mileage <= 150000) AND ((status)::text = 'active'::text))
+                     Rows Removed by Filter: 3828
+               ->  Hash  (cost=131.00..131.00 rows=25 width=35) (actual time=1.518..1.518 rows=800 loops=1)
+                     Buckets: 1024  Batches: 1  Memory Usage: 62kB
+                     ->  Seq Scan on vehicle v  (cost=0.00..131.00 rows=25 width=35) (actual time=0.005..1.402 rows=800 loops=1)
+                           Filter: (lower((make)::text) = 'toyota'::text)
+                           Rows Removed by Filter: 4200
+         ->  Index Scan using users_pkey on users u  (cost=0.28..0.34 rows=1 width=55) (actual time=0.001..0.001 rows=1 loops=306)
+               Index Cond: (user_id = l.seller_id)
+ Planning time: 0.429 ms
+ Execution time: 3.294 ms
+(18 rows)
+
+===== Option 5 (Find cars by color): white cars =====
+      Index: vehicle_color_idx (color)
+                                                  QUERY PLAN                                                   
+---------------------------------------------------------------------------------------------------------------
+ Sort  (cost=131.58..131.64 rows=25 width=40) (actual time=1.932..1.953 rows=609 loops=1)
+   Sort Key: make, model, year
+   Sort Method: quicksort  Memory: 72kB
+   ->  Seq Scan on vehicle v  (cost=0.00..131.00 rows=25 width=40) (actual time=0.005..1.435 rows=609 loops=1)
+         Filter: (lower((color)::text) = 'white'::text)
+         Rows Removed by Filter: 4391
+ Planning time: 0.038 ms
+ Execution time: 1.976 ms
+(8 rows)
+
